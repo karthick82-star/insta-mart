@@ -1,0 +1,17 @@
+const CATS=[['All','🧺'],['Fruits & Veg','🥦'],['Dairy','🥛'],['Kitchen Staples','🧂'],['Rice & Atta','🌾'],['Snacks','🍪'],['Beverages','🥤'],['Personal Care','🧴'],['Household','🧽'],['Bakery','🍞'],['Baby Care','🍼']];
+const COMM={'Fruits & Veg':'Kitchen Staples','Kitchen Staples':'Kitchen Staples','Rice & Atta':'Kitchen Staples','Dairy':'Dairy & Daily Essentials','Bakery':'Dairy & Daily Essentials','Snacks':'Packaged FMCG & Snacks','Beverages':'Packaged FMCG & Snacks','Baby Care':'Packaged FMCG & Snacks','Personal Care':'Personal Care & Household','Household':'Personal Care & Household'};
+(function(){if(DB.get('shops'))return;
+DB.set('shops',[{id:'S1',name:'Alpha Omega Supermarket',online:true},{id:'S2',name:'Sri Murugan Stores',online:true},{id:'S3',name:'Fresh Basket',online:false}]);
+const P=(id,n,shop,cat,price,mrp,stock,e,unit)=>({id,n,shop,cat,price,mrp,stock,e,unit});
+DB.set('products',[P('p1','Aashirvaad Atta','S1','Rice & Atta',230,260,40,'🌾','5 kg'),P('p2','Amul Taaza Milk','S1','Dairy',56,60,60,'🥛','1 L'),P('p3','Tata Iodized Salt','S2','Kitchen Staples',28,30,80,'🧂','1 kg'),P('p4','Surf Excel Easy Wash','S1','Household',140,160,25,'🧺','1 kg'),
+P('p5','Bananas','S2','Fruits & Veg',45,50,30,'🍌','1 kg'),P('p6','Tomato','S2','Fruits & Veg',30,36,50,'🍅','1 kg'),P('p7','Basmati Rice','S1','Rice & Atta',480,540,20,'🍚','5 kg'),P('p8','Sunflower Oil','S2','Kitchen Staples',140,155,35,'🛢️','1 L'),
+P('p9','Paneer','S1','Dairy',90,100,15,'🧀','200 g'),P('p10','Curd','S2','Dairy',45,50,8,'🥣','500 g'),P('p11','Potato Chips','S1','Snacks',20,20,100,'🥔','52 g'),P('p12','Marie Biscuits','S2','Snacks',30,35,70,'🍪','250 g'),
+P('p13','Orange Juice','S1','Beverages',99,115,22,'🧃','1 L'),P('p14','Cola','S2','Beverages',40,45,60,'🥤','750 ml'),P('p15','Colgate Toothpaste','S1','Personal Care',95,105,45,'🪥','100 g'),P('p16','Bath Soap','S2','Personal Care',38,42,55,'🧼','100 g'),
+P('p17','Dishwash Liquid','S1','Household',115,130,18,'🧴','500 ml'),P('p18','Sandwich Bread','S2','Bakery',40,45,25,'🍞','400 g'),P('p19','Baby Diapers','S1','Baby Care',699,799,12,'🍼','M x 56'),P('p20','Fresh Basket Apples','S3','Fruits & Veg',180,200,30,'🍎','1 kg')])})();
+const Prods={all:()=>DB.get('products',[]),get:id=>Prods.all().find(p=>p.id===id)||DB.get('foods',[]).find(p=>p.id===id),shop:id=>DB.get('shops').find(s=>s.id===id)||DB.get('rests',[]).find(s=>s.id===id),avail:p=>{const s=Prods.shop(p.shop);return !!(s&&s.online&&(s.status||'approved')==='approved'&&p.stock>0&&p.on!==false)}};
+/* ---- restaurants & food (Stage 5) ---- */
+(function(){const s=DB.get('settings');if(s&&s.restaurantCommission==null){s.restaurantCommission=15;DB.set('settings',s)}
+if(DB.get('rests'))return;
+DB.set('rests',[{id:'R1',name:'Annapoorna Hotel',online:true,owner:'U4',hours:{open:'09:00',close:'22:00'}},{id:'R2',name:'Spice Garden',online:true,hours:{open:'11:00',close:'23:00'}}]);
+const F=(id,n,rest,cat,price,mrp,veg,e,prep,d)=>({id,n,shop:rest,cat,price,mrp,veg,e,prep,desc:d,stock:999,unit:'1 plate',rest:1});
+DB.set('foods',[F('f1','Masala Dosa','R1','Tiffin',60,70,true,'🥞',12,'Crispy dosa with potato masala'),F('f2','Veg Meals','R1','Main Course',120,130,true,'🍛',15,'Full South Indian meals'),F('f3','Chicken Biryani','R1','Biryani',180,200,false,'🍗',25,'Seeraga samba biryani'),F('f4','Filter Coffee','R1','Beverages',25,25,true,'☕',5,'Fresh decoction coffee'),F('f5','Paneer Butter Masala','R2','Main Course',160,180,true,'🧀',20,'Rich creamy gravy'),F('f6','Chicken 65','R2','Starters',140,150,false,'🍖',15,'Spicy fried chicken')])})();

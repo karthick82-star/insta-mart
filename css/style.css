@@ -1,0 +1,17 @@
+:root{--pink:#F2A5A0;--pink-d:#e88c86;--green:#269B45;--green-d:#1c7a35;--blush:#FFF1F0;--text:#1a1a1a;--grey:#666;--r:18px;--sh:0 6px 20px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:#fff;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.btn{padding:14px 22px;border-radius:999px;font-weight:600;transition:.2s;width:100%}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn-pink{background:var(--pink);color:#fff}.btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+input,select{width:100%;padding:14px 16px;border:1.5px solid #eee;border-radius:14px;font:inherit;background:#fff;outline:0}
+input:focus,select:focus{border-color:var(--pink)}
+label{font-size:.8rem;color:var(--grey);display:block;margin:12px 0 6px}
+.err{color:#d33;font-size:.78rem;min-height:1em;margin-top:4px}
+#toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99;display:grid;gap:8px}
+.toast{background:#222;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--sh);animation:in .3s}
+.toast.ok{background:var(--green)}.toast.bad{background:#d33}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.fade{animation:fade .4s}@keyframes fade{from{opacity:0;transform:translateY(8px)}}

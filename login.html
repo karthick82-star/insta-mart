@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSTAA – Login</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/auth.css"></head>
+<body class="auth"><div class="shell">
+<div class="brand"><img src="assets/logo.png" alt="INSTAA"><h1>instaa</h1><p>Groceries, Just a Little Easier.</p></div>
+<div class="card">
+<div class="step on" id="rolesStep"><h3>Choose your role</h3><p style="color:var(--grey);font-size:.85rem">Demo mode: test any of the five dashboards</p><div class="roles" id="roles"></div></div>
+<div class="step" id="login"><h3>Login as <span id="roleName"></span></h3><label>Mobile number</label><input id="mob" type="tel" maxlength="10" placeholder="9876500001"><div class="err" id="e1"></div>
+<button class="btn btn-green" id="sendOtp" style="margin-top:12px">Send OTP</button>
+<button class="btn btn-ghost" id="demo" style="margin-top:10px">⚡ Quick demo login</button>
+<button class="link" id="fp">Forgot password?</button><button class="link" onclick="go('register')">New here? Register</button><button class="link" onclick="go('rolesStep')">← Change role</button></div>
+<div class="step" id="register"><h3>Create account</h3><label>Full name</label><input id="rn"><label>Mobile number</label><input id="rm" type="tel" maxlength="10"><div class="err" id="e2"></div>
+<button class="btn btn-green" id="regBtn" style="margin-top:12px">Register &amp; get OTP</button><button class="link" data-back="login">← Back to login</button></div>
+<div class="step" id="otp"><h3>Verify OTP</h3><p style="color:var(--grey);font-size:.85rem">Enter the 4-digit code sent to your mobile</p><div class="otp"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div><div class="err" id="e3" style="text-align:center"></div><button class="btn btn-green" id="verify">Verify</button><button class="link" data-back="login">← Back</button></div>
+<div class="step" id="setup"><h3>Profile setup</h3><label>Name</label><input id="sn"><label>Area / delivery address</label><input id="sa" placeholder="e.g. Erode, TN"><div class="err" id="e4"></div><button class="btn btn-green" id="finish" style="margin-top:12px">Continue to dashboard</button></div>
+<div class="step" id="forgot"><h3>Forgot password</h3><label>Registered mobile</label><input id="fm" type="tel" maxlength="10"><div class="err" id="e5"></div><button class="btn btn-green" id="fpBtn" style="margin-top:12px">Send reset OTP</button><button class="link" data-back="login">← Back</button></div>
+</div></div>
+<script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/auth.js"></script></body></html>

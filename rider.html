@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSTAA – Rider</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/rider.css"></head><body>
+<div class="app">
+<header class="top"><button class="ib" onclick="tab='profile';render()">👤</button><div class="lg"><img src="assets/logo.png" alt=""><b>instaa</b></div>
+<div class="tgw"><label class="sw"><input type="checkbox" id="tg" onchange="setOnline(this.checked)"><span></span></label><small id="tl">ONLINE</small></div></header>
+<div id="view"></div>
+<nav class="nav"><button data-t="home" onclick="tab='home';render()">🏠<small>Home</small></button><button data-t="wallet" onclick="tab='wallet';render()">👛<small>Wallet</small></button><button data-t="profile" onclick="tab='profile';render()">👤<small>Profile</small></button><button onclick="notifs()">🔔<small>Alerts</small></button></nav>
+<div id="modal" class="modal"><div class="mb" id="mb"></div></div></div>
+<script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/products.js"></script><script src="js/orders.js"></script><script src="js/rider.js"></script></body></html>

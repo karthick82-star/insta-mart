@@ -1,0 +1,11 @@
+@import url(rider.css);
+.app{max-width:720px}.mb{background:#fff;text-align:left}.mb h3{text-align:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0}.chips button{flex:none;background:#fff;border-radius:999px;padding:6px 12px;font-size:.75rem;box-shadow:var(--sh)}.chips button.on{background:var(--green);color:#fff}
+.badge{font-size:.68rem;background:var(--blush);color:#c0554e;border-radius:999px;padding:2px 8px;font-weight:600}
+.prow{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:8px;font-size:.8rem;box-shadow:var(--sh)}
+.prow .th{width:48px;height:48px;border-radius:10px;background:var(--blush);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}.prow .th img{width:100%;height:100%;object-fit:cover}
+.prow small{color:var(--grey);display:block}.pa{display:flex;gap:4px;align-items:center}.pa button{background:var(--blush);border-radius:8px;padding:5px 8px;font-size:.75rem}
+.stk{display:flex;align-items:center;gap:4px}.stk button{background:#eee;border-radius:6px;width:22px}
+.grid2{display:grid;gap:8px}.mb label{display:block}.mb input,.mb select{margin-bottom:4px}
+.rt{display:grid;grid-template-columns:1fr auto;font-size:.8rem;padding:4px 0;border-bottom:1px solid #eee}
+@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}

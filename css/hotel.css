@@ -1,0 +1,5 @@
+@import url(shop.css);
+.ban2{height:110px;border-radius:16px;background:linear-gradient(120deg,var(--pink),#fff);background-size:cover;background-position:center;position:relative;margin-bottom:28px}
+.ban2 .lo{position:absolute;left:14px;bottom:-24px;width:56px;height:56px;border-radius:14px;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;font-size:1.8rem;overflow:hidden}.ban2 .lo img{width:100%;height:100%;object-fit:cover}
+.bar{display:grid;grid-template-columns:110px 1fr 28px;gap:6px;align-items:center;font-size:.75rem;margin:4px 0}.bar i{display:block;height:12px;border-radius:6px;background:var(--green)}
+.vd{display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid;margin-right:4px;vertical-align:middle}.vd.v{border-color:#269B45;background:#269B45}.vd.n{border-color:#c33;background:#c33}

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSTAA – Restaurant Partner</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/hotel.css"></head><body>
+<div class="app">
+<header class="top"><div class="lg"><img src="assets/logo.png" alt=""><div><b>instaa</b><small id="sn" style="display:block;font-size:.65rem"></small></div></div>
+<div class="tgw"><label class="sw"><input type="checkbox" id="tg" onchange="setOnline(this.checked)"><span></span></label><small id="tl">ONLINE</small></div></header>
+<div id="view"></div>
+<nav class="nav"><button data-t="dash" onclick="go('dash')">📊<small>Analytics</small></button><button data-t="orders" onclick="go('orders')">📦<small>Orders</small></button><button data-t="menu" onclick="go('menu')">🍽️<small>Menu</small></button><button data-t="wallet" onclick="go('wallet')">👛<small>Wallet</small></button><button data-t="prof" onclick="go('prof')">🏨<small>Profile</small></button></nav>
+<div id="modal" class="modal"><div class="mb" id="mb"></div></div></div>
+<script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/products.js"></script><script src="js/orders.js"></script><script src="js/hotel.js"></script></body></html>

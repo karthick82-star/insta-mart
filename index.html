@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSTAA – Groceries, Just a Little Easier</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/splash.css"></head><body>
+<div id="splash"><img src="assets/welcome.png" alt="instaa"></div>
+<div class="ob"><img src="assets/logo.png" width="70" style="border-radius:20px" alt="">
+<div>
+<div class="slide on"><div class="em">🥕</div><h2>Fresh from nearby shops</h2><p>Groceries from trusted local stores in your town, delivered fast.</p></div>
+<div class="slide"><div class="em">🛵</div><h2>Delivered by local riders</h2><p>Simple OTP-verified delivery with clear order status.</p></div>
+<div class="slide"><div class="em">💗</div><h2>Pay for Family</h2><p>Save a cart for your loved ones and let them pay from anywhere.</p></div>
+<div class="dots"><i class="on"></i><i></i><i></i></div></div>
+<div class="acts"><button class="btn btn-green" id="next">Next</button><button class="link" id="skip" style="background:none;color:var(--grey)">Skip</button></div></div>
+<script src="js/storage.js"></script><script src="js/app.js"></script>
+<script>
+setTimeout(()=>document.getElementById('splash').classList.add('out'),2000);
+const S=[...document.querySelectorAll('.slide')],D=[...document.querySelectorAll('.dots i')];let i=0;
+const show=n=>{S.forEach((s,x)=>s.classList.toggle('on',x===n));D.forEach((d,x)=>d.classList.toggle('on',x===n));next.textContent=n===2?'Get Started':'Next'};
+next.onclick=()=>{i<2?show(++i):location.href='login.html'};skip.onclick=()=>location.href='login.html';
+</script></body></html>
